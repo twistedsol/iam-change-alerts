@@ -33,6 +33,8 @@ locals {
 }
 
 resource "aws_cloudwatch_log_group" "cloudtrail" {
+    #checkov:skip=CKV_AWS_338:30 days is enough for alerting and keeps cost down
+#checkov:skip=CKV_AWS_158:A customer KMS key adds cost, left out on purpose in this lab
   name              = "cloudtrail-management-events"
   retention_in_days = 30
 }
@@ -50,6 +52,7 @@ resource "aws_cloudwatch_log_metric_filter" "iam_changes" {
 }
 
 resource "aws_sns_topic" "alerts" {
+    #checkov:skip=CKV_AWS_26:Needs a customer KMS key whose policy lets CloudWatch publish, left out on purpose
   name = "security-alerts"
 }
 
